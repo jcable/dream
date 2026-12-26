@@ -135,6 +135,12 @@ if(ENABLE_HAMLIB)
         set(HAMLIB_VERSION "4.7.2")
         set(HAMLIB_REPO    "https://github.com/Hamlib/Hamlib")
 
+        add_custom_command(
+            OUTPUT "${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.lib"
+            COMMAND lib.exe /machine:X64 "/def:${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.def" "/out:${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.lib"
+            DEPENDS "${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.lib"
+            VERBATIM)
+            
         FetchContent_Declare(
             hamlib_prebuilt
             URL "${HAMLIB_REPO}/releases/download/${HAMLIB_VERSION}/hamlib-w64-${HAMLIB_VERSION}.zip"
@@ -151,11 +157,7 @@ if(ENABLE_HAMLIB)
             IMPORTED_IMPLIB               "${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.lib"
             INTERFACE_INCLUDE_DIRECTORIES "${hamlib_prebuilt_SOURCE_DIR}/include"
         )
-        add_custom_command(
-            OUTPUT ${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.lib
-            COMMAND lib.exe /machine:X64 /def:${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.def /out:${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.lib
-            DEPENDS ${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.def
-            VERBATIM)
+
         target_link_libraries(dream PRIVATE hamlib)
     
         # Copy libhamlib-4.dll and transitive runtime DLLs (libgcc, libwinpthread, libusb) to output dir
