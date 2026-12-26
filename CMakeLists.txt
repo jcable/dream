@@ -33,7 +33,7 @@ if(USE_QT)
 endif()
 
 option(ENABLE_FDK_AAC "Use a system FDK AAC library" OFF)
-option(ENABLE_BWS "Include the broadcast website viewer (Qt WebEngine)" ON)
+option(ENABLE_BWS "Include the broadcast website viewer (Qt WebEngine)" OFF)
 option(ENABLE_OPUS "Enable Opus" OFF)
 option(ENABLE_SNDFILE "Enable libsndfile" OFF)
 option(ENABLE_SPEEXDSP "Enable SpeexDSP resampling" OFF)
