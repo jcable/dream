@@ -154,7 +154,7 @@ if(ENABLE_HAMLIB)
         )
         add_custom_command(
             OUTPUT ${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.lib
-            COMMAND "lib.exe /machine:X64 /def:${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.def /out:${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.lib"
+            COMMAND lib.exe /machine:X64 /def:${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.def /out:${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.lib
             DEPENDS ${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.def
             VERBATIM)
         target_link_libraries(dream PRIVATE hamlib)
