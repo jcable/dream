@@ -145,7 +145,6 @@ if(ENABLE_HAMLIB)
 
         # Create an imported target for MSVC
         add_library(hamlib SHARED IMPORTED GLOBAL)
-                /def:hamlib-w64-4.6.5/lib/msvc/libhamlib-4.def /out:hamlib-w64-4.6.5/lib/hamlib.lib
 
         set_target_properties(hamlib PROPERTIES
             IMPORTED_LOCATION             "${hamlib_prebuilt_SOURCE_DIR}/bin/libhamlib-4.dll"
