@@ -22,7 +22,7 @@ jobs:
       VCPKG_INSTALLATION_ROOT: C:/vcpkg
       FEED_URL: https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json
       VCPKG_BINARY_SOURCES: "clear;nuget,https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json,readwrite"
-      CMAKE_TOOLCHAIN_FILE: C:/vcpkg/vcpkg/scripts/buildsystems/vcpkg.cmake
+      CMAKE_TOOLCHAIN_FILE: C:/vcpkg/scripts/buildsystems/vcpkg.cmake
 
     steps:
     # Set env vars needed for vcpkg to leverage the GitHub Action cache as a storage
@@ -61,8 +61,8 @@ jobs:
     - name: Install dependencies with vcpkg
       # qtwebchannel 
       run: |
-        vcpkg --triplet x64-windows install qtbase[windeployqt] qtwebengine qtpositioning qwt fftw3 zlib dlfcn-win32 winpcap pthreads libsndfile opus speexdsp soapysdr soxr
-
+        vcpkg --triplet x64-windows install qtbase[windeployqt] qtpositioning qwt fftw3 zlib dlfcn-win32 winpcap pthreads libsndfile opus speexdsp soapysdr soxr
+        vcpkg --triplet x64-windows x-buildtrees-root=C:/ qtwebengine
     - name: Build Qt 6 GUI and standalone console
       shell: pwsh
       run: |
