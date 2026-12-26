@@ -149,25 +149,40 @@ if(ENABLE_HAMLIB)
         )
         FetchContent_MakeAvailable(hamlib_prebuilt)
 
-        # Create an imported target for MSVC
-        add_library(hamlib SHARED IMPORTED GLOBAL)
+        set(HAMLIB_DEF "${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.def")
+        set(HAMLIB_LIB "${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.lib")
+        
+        add_custom_command(
+            OUTPUT "${HAMLIB_LIB}"
+            COMMAND lib.exe /machine:X64 "/def:${HAMLIB_DEF}" "/out:${HAMLIB_LIB}"
+            DEPENDS "${HAMLIB_DEF}"
+            COMMENT "Generating MSVC import library for Hamlib"
+            VERBATIM
+        )
 
+        add_library(hamlib SHARED IMPORTED GLOBAL)
+        
+        add_custom_target(hamlib_importlib DEPENDS "${HAMLIB_LIB}")
+        
+        add_dependencies(hamlib hamlib_importlib)
+        
         set_target_properties(hamlib PROPERTIES
-            IMPORTED_LOCATION             "${hamlib_prebuilt_SOURCE_DIR}/bin/libhamlib-4.dll"
-            IMPORTED_IMPLIB               "${hamlib_prebuilt_SOURCE_DIR}/lib/msvc/libhamlib-4.lib"
+            IMPORTED_LOCATION "${hamlib_prebuilt_SOURCE_DIR}/bin/libhamlib-4.dll"
+            IMPORTED_IMPLIB   "${HAMLIB_LIB}"
             INTERFACE_INCLUDE_DIRECTORIES "${hamlib_prebuilt_SOURCE_DIR}/include"
         )
 
         target_link_libraries(dream PRIVATE hamlib)
-    
-        # Copy libhamlib-4.dll and transitive runtime DLLs (libgcc, libwinpthread, libusb) to output dir
+
         file(GLOB HAMLIB_RUNTIME_DLLS "${hamlib_prebuilt_SOURCE_DIR}/bin/*.dll")
+        
         add_custom_command(TARGET dream POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
                 ${HAMLIB_RUNTIME_DLLS}
                 $<TARGET_FILE_DIR:dream>
-            COMMENT "Copying Hamlib runtime DLLs to $<TARGET_FILE_DIR:dream>"
+            COMMENT "Copying Hamlib runtime DLLs"
         )
+
     else()
         dream_library(hamlib)
     endif()
