@@ -59,9 +59,9 @@ jobs:
           -Source "${{ env.FEED_URL }}"
 
     - name: Install dependencies with vcpkg
-      # qtwebchannel qtwebengine
+      # qtwebchannel 
       run: |
-        vcpkg --triplet x64-windows install qtbase[windeployqt] qtdeclarative qtpositioning qwt fftw3 zlib dlfcn-win32 winpcap pthreads libsndfile opus speexdsp soapysdr soxr
+        vcpkg --triplet x64-windows install qtbase[windeployqt] qtwebengine qtpositioning qwt fftw3 zlib dlfcn-win32 winpcap pthreads libsndfile opus speexdsp soapysdr soxr
 
     - name: Build Qt 6 GUI and standalone console
       shell: pwsh
@@ -72,7 +72,7 @@ jobs:
           "-DCMAKE_PREFIX_PATH=$hamlib;$vcpkg;$Env:QT_ROOT_DIR",
           '-DENABLE_VENDORED_FDK=ON', '-DENABLE_OPUS=ON', '-DENABLE_SNDFILE=ON',
           '-DENABLE_SPEEXDSP=ON', '-DENABLE_HAMLIB=ON', '-DENABLE_LIBPCAP=ON',
-          '-DENABLE_SOAPYSDR=ON', '-DENABLE_SDR_TX=ON'
+          '-DENABLE_SOAPYSDR=ON', '-DENABLE_SDR_TX=ON', '-DENABLE_BWS=ON'
         )
         cmake -S . -B gui @options "-DQWT_SOURCE_DIR=$PWD/libs/qwt-6.3.0"
         if ($LASTEXITCODE) { exit $LASTEXITCODE }
