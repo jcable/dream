@@ -62,7 +62,7 @@ jobs:
       # qtwebchannel 
       run: |
         vcpkg --triplet x64-windows install qtbase[windeployqt] qtpositioning qwt fftw3 zlib dlfcn-win32 winpcap pthreads libsndfile opus speexdsp soapysdr soxr
-        vcpkg --triplet x64-windows x-buildtrees-root=C:/ qtwebengine
+        vcpkg --triplet x64-windows --x-buildtrees-root=C:/ qtwebengine
     - name: Build Qt 6 GUI and standalone console
       shell: pwsh
       run: |
